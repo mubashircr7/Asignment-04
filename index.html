@@ -1,0 +1,219 @@
+<!doctype html>
+<html data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="shortcut icon" href="job-search.png">   
+    <!-- font-family -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <!--font awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+     <!-- Daisy ui -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <!--tailwind-css-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        * { font-family: "Outfit", sans-serif; }
+    </style>
+    <title>Assignment 4</title>
+</head>
+<body class="max-w-10/12 bg-base-300 mx-auto">
+
+    <div class="max-w-5xl mx-auto m-15">      
+        <h1 class="text-3xl font-bold mb-5 p-6">Job Application Tracker</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-widest">Total</p>
+                <h2 id="totalCount" class="text-4xl font-bold mt-1">8</h2>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-widest">Interview</p>
+                <h2 id="interviewCount" class="text-4xl font-bold text-[#10B981] mt-1">0</h2>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-widest">Rejected</p>
+                <h2 id="rejectedCount" class="text-4xl font-bold text-[#EF4444] mt-1">0</h2>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-10"> 
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-xl font-bold">Available Jobs</h3>
+                <span id="jobStatusText" class="text-gray-400 text-sm font-medium">8 jobs</span>  
+            </div>
+
+            <div class="mb-5">
+            <button id="allTab" class="px-3 py-1 bg-gray-300 rounded mr-1">All</button>
+            <button id="interviewTab" class="px-3 py-1 bg-gray-300 rounded mr-1">Interview </button>
+            <button id="rejectedTab" class="px-3 py-1 bg-gray-300 rounded">Rejected </button>
+            </div>
+        
+
+            <div id="jobList" class="space-y-12"> 
+
+            <div id="card1" class="relative pb-10 border-b border-gray-50 job-card" data-status="none">
+                    <button onclick="deleteCard('card1')" class="absolute right-0 top-0 text-gray-300 hover:text-red-500 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                    <h4 class="text-xl font-bold mb-1">Mobile First Corp</h4>
+                    <p class="text-gray-400 text-sm mb-3">React Native Developer</p>
+                    <div class="flex gap-4 text-xs text-gray-400 mb-4 font-medium">
+                        <span>Remote</span> • <span>Full-time</span> • <span>$130,000 - $175,000</span>
+                    </div>
+                    <div id="badge1" class="inline-block bg-[#EFF6FF] text-[#3B82F6] px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest mb-4">NOT APPLIED</div>
+                    <p class="text-gray-500 text-sm mb-6 leading-relaxed">Build cross-platform mobile
+                       applications using React Native. Work on products used by millions of users worldwide.</p>
+                    <div class="flex gap-3">
+                        <button onclick="handleStatus('card1', 'badge1', 'interview')" class="border-2 border-[#10B981] text-[#10B981] px-6 py-2 rounded text-xs font-bold hover:bg-[#10B981] hover:text-white uppercase">Interview</button>
+                        <button onclick="handleStatus('card1', 'badge1', 'rejected')" class="border-2 border-[#EF4444] text-[#EF4444] px-6 py-2 rounded text-xs font-bold hover:bg-[#EF4444] hover:text-white uppercase">Rejected</button>
+                    </div>
+            </div>
+
+            <div id="card2" class="relative pb-10 border-b border-gray-50 job-card" data-status="none">
+                    <button onclick="deleteCard('card2')" class="absolute right-0 top-0 text-gray-300 hover:text-red-500 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                    <h4 class="text-xl font-bold mb-1">WebFlow Agency</h4>
+                    <p class="text-gray-400 text-sm mb-3">Web Designer & Developer</p>
+                    <div class="flex gap-4 text-xs text-gray-400 mb-4 font-medium">
+                        <span>Los Angeles, CA</span> • <span>Part-time</span> • <span>$80,000 - $120,000</span>
+                    </div>
+                    <div id="badge2" class="inline-block bg-[#EFF6FF] text-[#3B82F6] px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest mb-4">NOT APPLIED</div>
+                    <p class="text-gray-500 text-sm mb-6 leading-relaxed">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+                    <div class="flex gap-3">
+                        <button onclick="handleStatus('card2', 'badge2', 'interview')" class="border-2 border-[#10B981] text-[#10B981] px-6 py-2 rounded text-xs font-bold hover:bg-[#10B981] hover:text-white uppercase">Interview</button>
+                        <button onclick="handleStatus('card2', 'badge2', 'rejected')" class="border-2 border-[#EF4444] text-[#EF4444] px-6 py-2 rounded text-xs font-bold hover:bg-[#EF4444] hover:text-white uppercase">Rejected</button>
+                    </div>
+            </div>
+
+            <div id="card3" class="relative pb-10 border-b border-gray-50 job-card" data-status="none">
+                    <button onclick="deleteCard('card3')" class="absolute right-0 top-0 text-gray-300 hover:text-red-500 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                    <h4 class="text-xl font-bold mb-1">DataViz Solutions</h4>
+                    <p class="text-gray-400 text-sm mb-3">Data Visualization Specialist</p>
+                    <div class="flex gap-4 text-xs text-gray-400 mb-4 font-medium">
+                        <span>Boston, MA</span> • <span>Full-time</span> • <span>$125,000 - $165,000</span>
+                    </div>
+                    <div id="badge3" class="inline-block bg-[#EFF6FF] text-[#3B82F6] px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest mb-4">NOT APPLIED</div>
+                    <p class="text-gray-500 text-sm mb-6 leading-relaxed">Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.</p>
+                    <div class="flex gap-3">
+                        <button onclick="handleStatus('card3', 'badge3', 'interview')" class="border-2 border-[#10B981] text-[#10B981] px-6 py-2 rounded text-xs font-bold hover:bg-[#10B981] hover:text-white uppercase">Interview</button>
+                        <button onclick="handleStatus('card3', 'badge3', 'rejected')" class="border-2 border-[#EF4444] text-[#EF4444] px-6 py-2 rounded text-xs font-bold hover:bg-[#EF4444] hover:text-white uppercase">Rejected</button>
+                    </div>
+            </div>
+
+            <div id="card4" class="relative pb-10 border-b border-gray-50 job-card" data-status="none">
+                    <button onclick="deleteCard('card4')" class="absolute right-0 top-0 text-gray-300 hover:text-red-500 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                    <h4 class="text-xl font-bold mb-1">CloudFirst Inc</h4>
+                    <p class="text-gray-400 text-sm mb-3">Backend Developer</p>
+                    <div class="flex gap-4 text-xs text-gray-400 mb-4 font-medium">
+                        <span>Seattle, WA</span> • <span>Full-time</span> • <span>$140,000 - $190,000</span>
+                    </div>
+                    <div id="badge4" class="inline-block bg-[#EFF6FF] text-[#3B82F6] px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest mb-4">NOT APPLIED</div>
+                     <p class="text-gray-500 text-sm mb-6 leading-relaxed">Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices and cloud infrastructure.</p>
+                    <div class="flex gap-3">
+                        <button onclick="handleStatus('card4', 'badge4', 'interview')" class="border-2 border-[#10B981] text-[#10B981] px-6 py-2 rounded text-xs font-bold hover:bg-[#10B981] hover:text-white uppercase">Interview</button>
+                        <button onclick="handleStatus('card4', 'badge4', 'rejected')" class="border-2 border-[#EF4444] text-[#EF4444] px-6 py-2 rounded text-xs font-bold hover:bg-[#EF4444] hover:text-white uppercase">Rejected</button>
+                    </div>
+            </div>
+
+            <div id="card5" class="relative pb-10 border-b border-gray-50 job-card" data-status="none">
+                    <button onclick="deleteCard('card5')" class="absolute right-0 top-0 text-gray-300 hover:text-red-500 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                    <h4 class="text-xl font-bold mb-1">Innovation Labs</h4>
+                    <p class="text-gray-400 text-sm mb-3">UI/UX Engineer</p>
+                    <div class="flex gap-4 text-xs text-gray-400 mb-4 font-medium">
+                        <span>Austin, TX</span> • <span>Full-time</span> • <span>$110,000 - $150,000</span>
+                    </div>
+                    <div id="badge5" class="inline-block bg-[#EFF6FF] text-[#3B82F6] px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest mb-4">NOT APPLIED</div>
+                    <p class="text-gray-500 text-sm mb-6 leading-relaxed">Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend expertise required.</p>
+                    <div class="flex gap-3">
+                        <button onclick="handleStatus('card5', 'badge5', 'interview')" class="border-2 border-[#10B981] text-[#10B981] px-6 py-2 rounded text-xs font-bold hover:bg-[#10B981] hover:text-white uppercase">Interview</button>
+                        <button onclick="handleStatus('card5', 'badge5', 'rejected')" class="border-2 border-[#EF4444] text-[#EF4444] px-6 py-2 rounded text-xs font-bold hover:bg-[#EF4444] hover:text-white uppercase">Rejected</button>
+                    </div>
+            </div>
+
+            <div id="card6" class="relative pb-10 border-b border-gray-50 job-card" data-status="none">
+                    <button onclick="deleteCard('card6')" class="absolute right-0 top-0 text-gray-300 hover:text-red-500 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                    <h4 class="text-xl font-bold mb-1">MegaCorp Solutions</h4>
+                    <p class="text-gray-400 text-sm mb-3">JavaScript Developer</p>
+                    <div class="flex gap-4 text-xs text-gray-400 mb-4 font-medium">
+                        <span>New York, NY</span> • <span>Full-time</span> • <span>$130,000 - $170,000</span>
+                    </div>
+                    <div id="badge6" class="inline-block bg-[#EFF6FF] text-[#3B82F6] px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest mb-4">NOT APPLIED</div>
+                    <p class="text-gray-500 text-sm mb-6 leading-relaxed">Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation and growth opportunities.</p>
+                    <div class="flex gap-3">
+                        <button onclick="handleStatus('card6', 'badge6', 'interview')" class="border-2 border-[#10B981] text-[#10B981] px-6 py-2 rounded text-xs font-bold hover:bg-[#10B981] hover:text-white uppercase">Interview</button>
+                        <button onclick="handleStatus('card6', 'badge6', 'rejected')" class="border-2 border-[#EF4444] text-[#EF4444] px-6 py-2 rounded text-xs font-bold hover:bg-[#EF4444] hover:text-white uppercase">Rejected</button>
+                    </div>
+            </div>
+
+            <div id="card7" class="relative pb-10 border-b border-gray-50 job-card" data-status="none">
+                    <button onclick="deleteCard('card7')" class="absolute right-0 top-0 text-gray-300 hover:text-red-500 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                    <h4 class="text-xl font-bold mb-1">StartupXYZ</h4>
+                    <p class="text-gray-400 text-sm mb-3">Full Stack Engineer</p>
+                    <div class="flex gap-4 text-xs text-gray-400 mb-4 font-medium">
+                        <span>Austin, TX</span> • <span>Full-time</span> • <span>$120,000 - $160,000</span>
+                    </div>
+                    <div id="badge7" class="inline-block bg-[#EFF6FF] text-[#3B82F6] px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest mb-4">NOT APPLIED</div>
+                    <p class="text-gray-500 text-sm mb-6 leading-relaxed">Join our fast-growing startup and work on our core platform. Experience with Node.
+                        js and React required. Great benefits and equity package included.</p>
+                    <div class="flex gap-3">
+                        <button onclick="handleStatus('card7', 'badge7', 'interview')" class="border-2 border-[#10B981] text-[#10B981] px-6 py-2 rounded text-xs font-bold hover:bg-[#10B981] hover:text-white uppercase">Interview</button>
+                        <button onclick="handleStatus('card7', 'badge7', 'rejected')" class="border-2 border-[#EF4444] text-[#EF4444] px-6 py-2 rounded text-xs font-bold hover:bg-[#EF4444] hover:text-white uppercase">Rejected</button>
+                    </div>
+            </div>
+
+            <div id="card8" class="relative pb-10 border-b border-gray-50 job-card" data-status="none">
+                    <button onclick="deleteCard('card8')" class="absolute right-0 top-0 text-gray-300 hover:text-red-500 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                    <h4 class="text-xl font-bold mb-1">TechCorp Industries</h4>
+                    <p class="text-gray-400 text-sm mb-3">Senior Frontend Developer</p>
+                    <div class="flex gap-4 text-xs text-gray-400 mb-4 font-medium">
+                        <span>New York, NY</span> • <span>Full-time</span> • <span>$140,000 - $180,000</span>
+                    </div>
+                    <div id="badge8" class="inline-block bg-[#EFF6FF] text-[#3B82F6] px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest mb-4">NOT APPLIED</div>
+                     <p class="text-gray-500 text-sm mb-6 leading-relaxed">We are looking for an experienced Frontend Developer to build scalable web applications using React and TypeScript. You will work with a talented team on cutting-edge projects.</p>
+                    <div class="flex gap-3">
+                        <button onclick="handleStatus('card8', 'badge8', 'interview')" class="border-2 border-[#10B981] text-[#10B981] px-6 py-2 rounded text-xs font-bold hover:bg-[#10B981] hover:text-white uppercase">Interview</button>
+                        <button onclick="handleStatus('card8', 'badge8', 'rejected')" class="border-2 border-[#EF4444] text-[#EF4444] px-6 py-2 rounded text-xs font-bold hover:bg-[#EF4444] hover:text-white uppercase">Rejected</button>
+                    </div>
+            </div>
+
+            </div>
+
+        </div>
+    </div>
+        
+       <script src="function.js"></script>
+</body>
+</html>

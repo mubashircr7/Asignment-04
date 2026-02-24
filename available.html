@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application Tracker</title>
+     <link rel="shortcut icon" href="job-search.png">  
+    <!-- font-family -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <!--font awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+     <!-- Daisy ui -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <!--tailwind-css-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+</head>
+<body class="font-sans bg-gray-100 m-0 p-10">
+
+<div class="max-w-[1000px] mx-auto">
+
+    <h1 class="mb-5 text-2xl font-bold">Job Application Tracker</h1>
+
+    <div class="flex gap-5 mb-8">
+        <div class="flex-1 bg-gray-200 p-5 rounded-lg">
+            Total
+            <div class="text-[22px] font-bold mt-2 text-blue-700">8</div>
+        </div>
+
+        <div class="flex-1 bg-gray-200 p-5 rounded-lg">
+            Interview
+            <div class="text-[22px] font-bold mt-2 text-green-500">0</div>
+        </div>
+
+        <div class="flex-1 bg-gray-200 p-5 rounded-lg">
+            Rejected
+            <div class="text-[22px] font-bold mt-2 text-red-500">0</div>
+        </div>
+    </div>
+
+    <div class="bg-gray-200 p-5 rounded-lg">
+        <div class="flex justify-between items-center mb-4">
+            <strong>Available Jobs</strong>
+            <span>0 jobs</span>
+        </div>
+
+        <div class="mb-5">
+            <button id="allTab" class="px-3 py-1 bg-gray-300 rounded mr-1">All</button>
+            <button id="interviewTab" class="px-3 py-1 bg-gray-300 rounded mr-1">Interview</button>
+            <button id="rejectedTab" class="px-3 py-1 bg-gray-300 rounded">Rejected</button>
+        </div>
+
+        <div id="emptyState" class="text-center py-20 ">
+            <div class=" text-5xl flex justify-center">
+            <img src="B13-A4-PH-Job-Tracker/jobs.png" alt="">
+            </div>           
+            <h2 class="my-2">No jobs available</h2>
+            <div class="text-gray-500">Check back soon for new job opportunities</div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
